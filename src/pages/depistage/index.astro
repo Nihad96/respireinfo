@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const subpages = [
+  {
+    title: 'Examen clinique visuel',
+    href: '/depistage/examen-clinique-visuel/',
+    desc: 'Les signes anatomo-morphologiques caractéristiques à repérer dès les premiers instants.',
+  },
+  {
+    title: "Questions d'anamnèse",
+    href: '/depistage/questions-danamnese/',
+    desc: "L'essentiel des questions à poser sur le sommeil, les infections ORL et les comportements.",
+  },
+  {
+    title: 'Examens complémentaires',
+    href: '/depistage/examens-complementaires/',
+    desc: 'Tests respiratoires, imagerie et orientation vers les spécialistes.',
+  },
+];
+---
+
+<Layout title="Dépistage" description="Les clés pour identifier une respiration buccale : examen clinique, anamnèse et examens complémentaires.">
+  <Nav />
+
+  <div class="bg-[#F0FDF9] border-b border-[#E2EEF5] pt-28 pb-10">
+    <div class="max-w-4xl mx-auto px-6">
+      <Breadcrumb current="Dépistage" />
+      <h1 class="font-display text-3xl md:text-4xl font-bold mt-3 text-[#0A8E6E]">Dépistage</h1>
+      <p class="mt-3 text-[#475569] text-lg max-w-2xl">Repérer les signes d'une respiration buccale : du regard clinique aux examens complémentaires.</p>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-3 gap-6">
+      {subpages.map((p, i) => (
+        <a href={p.href} class="section-card group bg-[#F0FDF9] border border-[#19C585]/20">
+          <div class="w-10 h-10 rounded-xl bg-[#19C585]/10 text-[#19C585] flex items-center justify-center font-display font-bold text-lg mb-4">{i + 1}</div>
+          <h2 class="font-display font-bold text-[#05212C] text-lg mb-2 group-hover:text-[#0A8E6E] transition-colors">{p.title}</h2>
+          <p class="text-[#475569] text-sm leading-relaxed">{p.desc}</p>
+          <div class="mt-4 flex items-center gap-1 text-sm font-semibold text-[#19C585] group-hover:gap-2 transition-all">
+            Lire
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

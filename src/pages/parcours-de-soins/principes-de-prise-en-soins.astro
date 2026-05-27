@@ -1,0 +1,70 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+---
+
+<SubpageLayout
+  title="Principes de prise en soins"
+  description="Prévention, intervention précoce et transdisciplinarité : les trois piliers de la prise en soins des TOM."
+  section="Parcours de soins"
+  sectionHref="/parcours-de-soins/"
+  color="blue"
+>
+  <h2>Prévention</h2>
+  <p>
+    Il est crucial d'apprendre à repérer au plus tôt les premiers signes d'une dysfonction, car ils passent souvent inaperçus. Pour cela, il est nécessaire de connaître la bonne fonction. Or, les parents et les professionnels au contact des enfants ne sont pas encore bien sensibilisés aux conséquences d'une respiration buccale chronique.
+  </p>
+  <p>
+    La première étape dans la prise en soins des TOM est donc la <strong>prévention</strong>. L'idéal serait d'informer les parents dès la maternité, de mener des campagnes de sensibilisation auprès des pédiatres, des professionnels de la petite enfance, des dentistes, des enseignants… pour les rendre attentifs aux premiers signes d'une respiration buccale.
+  </p>
+
+  <div class="callout">
+    <div class="callout-title">Citation</div>
+    <p>« Au vu de l'influence précoce des TOM sur le développement général de l'enfant, notre rôle dans la prise en soins doit être aussi préventif que possible. Informer et guider les parents durant la petite enfance est à la portée de tous (…) et constitue la première étape pour éviter l'apparition du trouble. »</p>
+    <p class="text-sm text-[#64748B] mt-2">— M. Warnier, logopède et chercheuse spécialisée dans les TOM</p>
+  </div>
+
+  <h2>Intervention précoce</h2>
+  <p>Pourquoi intervenir le plus tôt possible dans le développement ?</p>
+  <p>
+    D'une part, parce que <strong>« la fonction définit la forme »</strong>, nous explique le Dr. Dercsar, spécialiste en orthopédie dento-faciale. Il y a une part de génétique dans notre anatomie, mais une dysfonction va aggraver les dysmorphoses et engendrer des malocclusions. Il est alors nettement plus facile d'agir sur un enfant en croissance, car aucune structure n'a encore atteint sa taille définitive.
+  </p>
+  <p>
+    D'autre part, plus le sujet est jeune, plus son cerveau est malléable. La <strong>plasticité cérébrale</strong> va permettre à l'enfant de modifier ses habitudes avec beaucoup plus de facilités que le ferait un adulte. Lucie Cambrai, orthophoniste et formatrice So Spitch, préconise un accompagnement dès <strong>3 ans</strong>, en partenariat avec la famille.
+  </p>
+  <p>
+    Traiter un problème de développement oro-facial dès lors qu'il est détecté permet non seulement d'empêcher qu'il ne s'aggrave, mais également d'éviter toutes les conséquences faciales, osseuses, fonctionnelles, métaboliques et psycho-émotionnelles qui l'accompagnent.
+  </p>
+
+  <h2>Transdisciplinarité : agir en équipe</h2>
+  <p>
+    Un article publié dans la revue CEFAC évoque l'indispensable collaboration entre professionnels, qui ont « la responsabilité de travailler ensemble » et de s'allier afin d'« offrir de meilleures alternatives thérapeutiques, dans le but d'accroître le bien-être de leurs patients et d'obtenir de meilleurs résultats cliniques ».
+  </p>
+  <p>
+    La prise en soins d'une respiration buccale est, en effet, une <strong>affaire d'équipe</strong>. Du dépistage au traitement, jusqu'à l'automatisation d'une ventilation nasale, interviennent plusieurs professionnels du corps médical : médecin ORL, orthodontistes, thérapeutes myofonctionnels (orthophonistes et physiothérapeutes spécialisés en OMF), allergologues, médecins du sommeil…
+  </p>
+
+  <div class="not-prose bg-[#EFF6FF] border border-[#0A558E]/20 rounded-2xl p-6 my-6">
+    <h3 class="font-display font-bold text-[#0A558E] mb-4">Professionnels de première ligne</h3>
+    <p class="text-[#475569] text-sm mb-3">Repèrent les signes et adressent aux spécialistes :</p>
+    <div class="flex flex-wrap gap-2">
+      {['Dentiste', 'Pédiatre', 'Médecin généraliste'].map(p => (
+        <span class="bg-white border border-[#0A558E]/20 text-[#0A558E] text-sm font-medium px-3 py-1.5 rounded-full">{p}</span>
+      ))}
+    </div>
+    <h3 class="font-display font-bold text-[#0A558E] mt-5 mb-4">Professionnels de deuxième ligne</h3>
+    <p class="text-[#475569] text-sm mb-3">Diagnostiquent et traitent :</p>
+    <div class="flex flex-wrap gap-2">
+      {['Médecin ORL', 'Orthodontiste', 'Orthophoniste', 'Physiothérapeute OMF', 'Allergologue', 'Médecin du sommeil'].map(p => (
+        <span class="bg-white border border-[#1EBCF7]/30 text-[#0A558E] text-sm font-medium px-3 py-1.5 rounded-full">{p}</span>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-10 pt-8 border-t border-[#E2EEF5] flex flex-wrap gap-4">
+    <a href="/parcours-de-soins/role-de-chaque-professionnel/" class="btn-primary">
+      Suivant : Rôle de chaque professionnel
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+    </a>
+    <a href="/parcours-de-soins/" class="btn-secondary">Retour à Parcours de soins</a>
+  </div>
+</SubpageLayout>

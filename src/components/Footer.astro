@@ -1,0 +1,131 @@
+---
+const links = [
+    {
+        title: "Respiration",
+        items: [
+            {
+                label: "Le système respiratoire",
+                href: "/respiration/le-systeme-respiratoire/",
+            },
+            {
+                label: "Les rôles du nez",
+                href: "/respiration/les-roles-du-nez/",
+            },
+            {
+                label: "La respiration buccale",
+                href: "/respiration/la-respiration-buccale/",
+            },
+        ],
+    },
+    {
+        title: "Dépistage",
+        items: [
+            {
+                label: "Examen clinique visuel",
+                href: "/depistage/examen-clinique-visuel/",
+            },
+            {
+                label: "Questions d'anamnèse",
+                href: "/depistage/questions-danamnese/",
+            },
+            {
+                label: "Examens complémentaires",
+                href: "/depistage/examens-complementaires/",
+            },
+        ],
+    },
+    {
+        title: "Parcours & Outils",
+        items: [
+            {
+                label: "Principes de prise en soins",
+                href: "/parcours-de-soins/principes-de-prise-en-soins/",
+            },
+            {
+                label: "Rôle de chaque professionnel",
+                href: "/parcours-de-soins/role-de-chaque-professionnel/",
+            },
+            {
+                label: "Pistes rééducatives",
+                href: "/outils-pratiques/pistes-reeducatives/",
+            },
+            {
+                label: "Ressources à télécharger",
+                href: "/outils-pratiques/ressources-a-telecharger/",
+            },
+        ],
+    },
+    {
+        title: "À propos",
+        items: [
+            { label: "À propos du projet", href: "/a-propos/" },
+            { label: "Contact", href: "/contact/" },
+        ],
+    },
+];
+---
+
+<footer class="bg-[#05212C] text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+            <!-- Brand -->
+            <div class="col-span-2 lg:col-span-1">
+                <p class="text-[#94A3B8] text-sm leading-relaxed">
+                    Plateforme d'information pour les professionnels de santé
+                    sur les troubles orofaciaux myofonctionnels.
+                </p>
+                <p class="text-[#64748B] text-xs my-4">
+                    Créé par Mérédith, orthophoniste<br />
+                    En collaboration avec <a
+                        href="https://nihad.fr"
+                        target="_blank"
+                        rel="noopener"
+                        class="text-[#1EBCF7] hover:underline">Nihad Zatric</a
+                    >
+                </p>
+                <a href="/" class="inline-block">
+                    <img
+                        src="/images/logo.png"
+                        alt="Respire Info"
+                        class="h-10 w-auto brightness-0 invert"
+                    />
+                </a>
+            </div>
+
+            <!-- Links -->
+            {
+                links.map((col) => (
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-[#64748B] mb-4">
+                            {col.title}
+                        </h3>
+                        <ul class="space-y-2">
+                            {col.items.map((item) => (
+                                <li>
+                                    <a
+                                        href={item.href}
+                                        class="text-[#94A3B8] text-sm hover:text-[#1EBCF7] transition-colors"
+                                    >
+                                        {item.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </div>
+
+        <div
+            class="mt-12 pt-8 border-t border-[#0F3547] flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+            <p class="text-[#475569] text-sm">
+                © 2022 Respire Info — Tous droits réservés
+            </p>
+            <p class="text-[#475569] text-xs">
+                Site réalisé dans le cadre d'un mémoire de fin d'études en
+                orthophonie — Université de Strasbourg
+            </p>
+        </div>
+    </div>
+</footer>

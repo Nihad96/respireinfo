@@ -1,0 +1,78 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+
+const consequences = [
+  { title: 'Troubles du sommeil', color: 'bg-[#EFF8FF] border-[#1EBCF7]/30', icon: '😴', desc: 'Ronflements, réveils nocturnes, SAHOS, somnolence diurne, troubles de l\'attention et des apprentissages.' },
+  { title: 'Vulnérabilité ORL', color: 'bg-[#FFF7ED] border-[#F97316]/30', icon: '🦠', desc: 'Rhino-sinusites, otites, angines à répétition. Consommation accrue d\'antibiotiques.' },
+  { title: 'Parole et langage', color: 'bg-[#F0FDF9] border-[#19C585]/30', icon: '🗣️', desc: 'Troubles articulatoires, déficit de traitement auditif, impact sur le développement langagier.' },
+  { title: 'Croissance faciale', color: 'bg-[#EFF6FF] border-[#0A558E]/30', icon: '🦷', desc: 'Visage allongé, palais étroit, malocclusions dentaires, syndrome de la face longue.' },
+  { title: 'Troubles posturaux', color: 'bg-[#F0FDF4] border-[#22C55E]/30', icon: '🧍', desc: 'Tête en hyperextension, lordose cervicale, douleurs dorsales et troubles temporo-mandibulaires.' },
+  { title: 'Santé bucco-dentaire', color: 'bg-[#FFF1F2] border-[#F43F5E]/30', icon: '🦷', desc: 'Gingivite chronique, caries, parodontite, halitose liées à l\'assèchement buccal.' },
+  { title: 'Alimentation', color: 'bg-[#FEFCE8] border-[#EAB308]/30', icon: '🍽️', desc: 'Force masticatoire diminuée, déglutition atypique, perte d\'appétit, troubles du goût et de l\'odorat.' },
+  { title: 'Qualité de vie', color: 'bg-[#FAF5FF] border-[#A855F7]/30', icon: '💙', desc: 'Qualité de vie significativement moins bonne sur les critères de santé physique et psychologique (Leal et al., 2016).' },
+];
+---
+
+<SubpageLayout
+  title="La respiration buccale"
+  description="Définition, causes obstructives et non-obstructives, et conséquences multisystémiques de la respiration buccale chronique."
+  section="Respiration"
+  sectionHref="/respiration/"
+  color="blue"
+>
+  <h2>Définition</h2>
+  <div class="callout">
+    <div class="callout-title">Définition clinique</div>
+    <p>« Ensemble de signes et symptômes prenant place chez un individu qui substitue, pour diverses raisons, totalement ou partiellement le pattern physiologique de respiration par un mode de respiration orale ou mixte, <strong>pendant plus de 6 mois consécutifs</strong> » (Veron et al., 2016).</p>
+  </div>
+  <p>
+    La respiration buccale peut persister même après avoir levé les facteurs étiologiques : on parle alors de <strong>respiration buccale par habitude</strong>. Cette dysfonction ventilatoire toucherait environ <strong>1 enfant sur 2</strong>.
+  </p>
+
+  <h2>Causes obstructives</h2>
+  <ul>
+    <li><strong>Hypertrophie des amygdales ou des végétations adénoïdes :</strong> ces structures, si elles sont trop volumineuses, peuvent obstruer le nez ou la trompe d'Eustache.</li>
+    <li><strong>Déviation de la cloison nasale :</strong> la déviation vers la droite ou la gauche peut provoquer une grande gêne respiratoire.</li>
+    <li><strong>Faiblesse de la valve nasale :</strong> l'affaissement des narines lors de l'inspiration provoque un collapsus qui entrave la respiration nasale.</li>
+    <li><strong>Hypertrophie des cornets :</strong> l'hypertrophie peut être osseuse, muqueuse ou mixte. Attention au syndrome du nez vide, complication grave de la chirurgie endonasale.</li>
+    <li><strong>Polypes nasaux :</strong> excroissances de chair provenant de la muqueuse nasale pouvant envahir toute la cavité nasale.</li>
+    <li><strong>Causes iatrogènes :</strong> la prise abusive de vasoconstricteurs et décongestionnants nasaux peut entraîner une rhinite. Les AINS (ibuprofène), certains psychotropes ou hypertenseurs peuvent également en être responsables.</li>
+  </ul>
+
+  <h2>Causes non-obstructives</h2>
+  <ul>
+    <li><strong>Frein lingual restrictif :</strong> l'ankyloglossie restreint la mobilité linguale, cantonant la langue en position basse et favorisant un pattern de respiration buccale.</li>
+    <li><strong>Anomalies linguales :</strong> dans certains syndromes (trisomie 21, séquence de Pierre Robin), on retrouve une prévalence plus élevée de respiration buccale.</li>
+    <li><strong>Habitudes de succion précoce :</strong> biberon, tétine, pouce — ces para-fonctions entraînent une anomalie de posture linguale, labiale et mandibulaire, favorisant la respiration buccale.</li>
+  </ul>
+
+  <h2>Conséquences sur la santé</h2>
+  <p>La respiration buccale chronique a des répercussions multisystémiques documentées :</p>
+
+  <div class="grid sm:grid-cols-2 gap-4 not-prose my-6">
+    {consequences.map((c) => (
+      <div class={`rounded-xl border p-4 ${c.color}`}>
+        <div class="flex items-start gap-3">
+          <span class="text-2xl">{c.icon}</span>
+          <div>
+            <h3 class="font-display font-bold text-[#05212C] text-sm mb-1">{c.title}</h3>
+            <p class="text-[#475569] text-xs leading-relaxed">{c.desc}</p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <h2>Pour conclure</h2>
+  <p>
+    Les troubles orofaciaux myofonctionnels (TOM) ont un impact sur le développement craniofacial de l'enfant. Cette morphologie particulière va empêcher à son tour le bon développement des fonctions orofaciales et entraîner ainsi un <strong>cercle vicieux</strong>. L'interdépendance de la majorité des phénomènes causaux et consécutifs d'une respiration buccale a été illustrée dans un mémoire de logopédie (Piron, 2021).
+  </p>
+
+  <div class="mt-10 pt-8 border-t border-[#E2EEF5] flex flex-wrap gap-4">
+    <a href="/depistage/" class="btn-primary">
+      Continuer : Dépistage
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+    </a>
+    <a href="/respiration/les-roles-du-nez/" class="btn-secondary">← Les rôles du nez</a>
+  </div>
+</SubpageLayout>

@@ -1,0 +1,88 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+
+const tests = [
+  {
+    nom: 'Miroir de Glatzel',
+    principe: 'Le miroir est placé en dessous du nez, le patient respire comme à son habitude. Après la deuxième expiration, on mesure le halo de buée.',
+    suspicion: 'Absence de halo ou halo < 30 mm.',
+  },
+  {
+    nom: 'Réflexe narinaire de Gudin',
+    principe: 'Pincement du nez pendant 2 secondes. Observation des narines après relâchement.',
+    suspicion: 'Nez reste pincé.',
+  },
+  {
+    nom: 'Test de Rosenthal',
+    principe: 'Le patient doit effectuer, lèvres scellées, 15 cycles inspiration-expiration par le nez.',
+    suspicion: 'Échec ou essoufflement post-test.',
+  },
+  {
+    nom: "Test de rétention d'eau",
+    principe: "Le patient doit garder un peu d'eau dans sa bouche pendant 3 minutes.",
+    suspicion: "Échec (perte d'eau) ou essoufflement post-test.",
+  },
+  {
+    nom: 'Aérophonoscope',
+    principe: 'Les voies nasales et buccale sont représentées par 3 barres lumineuses dont l\'étendue varie en fonction du flux aérien correspondant.',
+    suspicion: 'Barre lumineuse rouge indiquant un flux d\'air au niveau buccal.',
+  },
+];
+---
+
+<SubpageLayout
+  title="Examens complémentaires"
+  description="Tests respiratoires, imagerie et orientation vers les spécialistes pour compléter le dépistage de la respiration buccale."
+  section="Dépistage"
+  sectionHref="/depistage/"
+  color="teal"
+>
+  <h2>Les tests respiratoires</h2>
+  <p>
+    Certains tests respiratoires peuvent nous donner des indications complémentaires quant aux capacités respiratoires du patient. Ils sont simples à réaliser en cabinet.
+  </p>
+
+  <!-- Table responsive -->
+  <div class="not-prose overflow-x-auto my-6 rounded-xl border border-[#E2EEF5]">
+    <table class="table-medical">
+      <thead>
+        <tr>
+          <th>Nom du test</th>
+          <th>Principe</th>
+          <th>Suspicion si…</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tests.map((t) => (
+          <tr>
+            <td class="font-semibold text-[#0A558E] whitespace-nowrap">{t.nom}</td>
+            <td>{t.principe}</td>
+            <td class="text-[#0A8E6E] font-medium">{t.suspicion}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Mise en garde</div>
+    <p>Il est nécessaire de rester vigilant quant à l'interprétation des résultats. Un patient présentant une <strong>respiration buccale par habitude</strong> pourra réussir ces épreuves en faisant l'effort d'inspirer par le nez, à l'inverse d'un patient avec une respiration buccale par obstruction.</p>
+  </div>
+
+  <h2>L'imagerie</h2>
+  <p>
+    L'orthodontiste peut compléter son diagnostic par une <strong>téléradiographie de profil</strong>. Un calibre des VAS réduit, une langue en position basse, une hyperdivergence ou encore une rétrognatie mandibulaire seront évocateurs d'une respiration buccale.
+  </p>
+  <p>
+    S'il y a une suspicion de SAOS, orientez votre patient chez un <strong>spécialiste du sommeil</strong>. Une polysomnographie* sera réalisée et permettra une pose de diagnostic rapide.
+  </p>
+  <p class="text-sm text-[#64748B]">* Examen permettant d'enregistrer les différentes fonctions pendant le sommeil.</p>
+
+  <div class="mt-10 pt-8 border-t border-[#E2EEF5] flex flex-wrap gap-4">
+    <a href="/parcours-de-soins/" class="btn-primary">
+      Continuer : Parcours de soins
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+    </a>
+    <a href="/depistage/questions-danamnese/" class="btn-secondary">← Questions d'anamnèse</a>
+  </div>
+</SubpageLayout>

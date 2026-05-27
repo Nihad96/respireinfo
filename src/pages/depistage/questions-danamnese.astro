@@ -1,0 +1,74 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+
+const questionsGenerales = [
+  'Somnolence diurne',
+  'Habitudes orales (tétine, pouce)',
+  'Difficultés d\'apprentissages',
+  'Trouble de l\'attention / de la concentration / de la mémoire',
+  'Tendance hyper-active / agitation motrice',
+  'Impulsivité / labilité émotionnelle / agressivité',
+];
+
+const questionsSommeil = [
+  'Ronflement ou respiration forte',
+  'Bouche ouverte pendant le sommeil',
+  'Position de tête en extension',
+  'Réveils nocturnes fréquents',
+  'Sommeil agité',
+  'Bavage',
+  'Énurésie',
+  'Sueurs nocturnes',
+  'Réveil difficile le matin',
+  'Céphalées matinales',
+  'Bouche sèche au réveil',
+];
+---
+
+<SubpageLayout
+  title="Questions d'anamnèse"
+  description="L'essentiel des questions à poser lors de l'anamnèse pour dépister une respiration buccale."
+  section="Dépistage"
+  sectionHref="/depistage/"
+  color="teal"
+>
+  <p>
+    Lors de l'anamnèse, il sera pertinent d'interroger des variables comme l'obstruction nasale, le sommeil, les infections de la sphère ORL et certains aspects comportementaux. Ces questions permettent d'orienter rapidement le diagnostic.
+  </p>
+
+  <h2>Variables comportementales et cognitives</h2>
+
+  <div class="not-prose grid sm:grid-cols-2 gap-3 my-6">
+    {questionsGenerales.map((q) => (
+      <div class="flex items-start gap-3 bg-[#F0FDF9] border border-[#19C585]/20 rounded-xl px-4 py-3">
+        <svg class="w-4 h-4 text-[#19C585] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" /></svg>
+        <span class="text-[#334155] text-sm">{q}</span>
+      </div>
+    ))}
+  </div>
+
+  <h2>Questions relatives au sommeil</h2>
+  <p>Concernant le sommeil, il conviendra de repérer les éléments suivants :</p>
+
+  <div class="not-prose grid sm:grid-cols-2 gap-3 my-6">
+    {questionsSommeil.map((q) => (
+      <div class="flex items-start gap-3 bg-[#EFF8FF] border border-[#1EBCF7]/20 rounded-xl px-4 py-3">
+        <svg class="w-4 h-4 text-[#1EBCF7] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+        <span class="text-[#334155] text-sm">{q}</span>
+      </div>
+    ))}
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Conseil pratique</div>
+    <p>Il peut également être intéressant d'observer la <strong>courbe de croissance</strong> de l'enfant ainsi que son indice de masse corporel (IMC) sur le carnet de santé. Vous trouverez dans la section <a href="/outils-pratiques/ressources-a-telecharger/">Ressources à télécharger</a> des questionnaires de dépistage, notamment celui du programme <strong>ISIDORT</strong>, plus axé sur le dépistage du SAOS de l'enfant.</p>
+  </div>
+
+  <div class="mt-10 pt-8 border-t border-[#E2EEF5] flex flex-wrap gap-4">
+    <a href="/depistage/examens-complementaires/" class="btn-primary">
+      Suivant : Examens complémentaires
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+    </a>
+    <a href="/depistage/examen-clinique-visuel/" class="btn-secondary">← Examen clinique visuel</a>
+  </div>
+</SubpageLayout>

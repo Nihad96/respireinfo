@@ -1,0 +1,106 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+
+const pros = [
+  {
+    title: 'Le médecin ORL',
+    color: 'border-[#1EBCF7] bg-[#EFF8FF]',
+    badge: 'bg-[#1EBCF7]/10 text-[#0A558E]',
+    role: 'Spécialiste de 2e ligne — Diagnostic & chirurgie',
+    content: `L'oto-rhino-laryngologiste (ORL) examine avec précision la bouche (position des dents, forme du palais, position de la langue), le pharynx (taille des amygdales, voile du palais, signes de reflux), le nez (déviations de cloison, hypertrophie des cornets, polypes) et les tympans.
+    
+L'examen peut être complété par une fibroscopie du nez pour analyser les végétations adénoïdes. C'est l'ORL qui détermine si la cause est obstructive ou non, et peut proposer un acte chirurgical (ablation des amygdales, des végétations adénoïdes, rhinoplastie).`,
+  },
+  {
+    title: 'Le dentiste',
+    color: 'border-[#19C585] bg-[#F0FDF9]',
+    badge: 'bg-[#19C585]/10 text-[#0A8E6E]',
+    role: 'Professionnel de 1re ligne — Dépistage précoce',
+    content: `La première consultation chez le chirurgien-dentiste pour un enfant peut se faire dès 18 mois afin de vérifier la bonne croissance bucco-dentaire. Grâce au bilan bucco-dentaire, le dentiste peut être un des premiers acteurs du dépistage, car il est en mesure de repérer les signes d'une mauvaise ventilation (syndrome de la face longue, palais creux et étroit, profil classe II, béance antérieure…) et d'adresser les enfants chez les spécialistes.`,
+    tip: 'Une visite de prévention gratuite est prévue aux âges de 3, 6, 9, 12, 15, 18, 21, 24 ans, permettant un examen et un dépistage des signes anatomiques et fonctionnels d\'un SAOS dès 3 ans.',
+  },
+  {
+    title: "L'orthodontiste",
+    color: 'border-[#0A558E] bg-[#EFF6FF]',
+    badge: 'bg-[#0A558E]/10 text-[#0A558E]',
+    role: 'Spécialiste de 2e ligne — Traitement orthopédique',
+    content: `L'orthodontiste amènera sa compétence thérapeutique adaptée à chaque cas (expansion palatine, traitement d'avancée mandibulaire, prise en charge de la dysmorphose…), en complément d'une prise en charge fonctionnelle. La prescription d'intercepteurs pour amorcer le travail fonctionnel est courante dans la pratique orthodontique.`,
+  },
+  {
+    title: "L'orthophoniste / physiothérapeute OMF",
+    color: 'border-[#A855F7] bg-[#FAF5FF]',
+    badge: 'bg-[#A855F7]/10 text-[#7E22CE]',
+    role: 'Spécialiste de 2e ligne — Rééducation oro-myo-fonctionnelle',
+    content: `La croissance harmonieuse des os de la face est primordiale pour obtenir une ventilation normale. Cette harmonie ne s'obtient qu'au prix d'un équilibre entre les différents groupes musculaires de la face, notamment de la langue. En complément si nécessaire de la chirurgie ORL, de l'odontologie et de l'orthodontie, il est indispensable de normaliser ces fonctions musculaires grâce à une rééducation oro-myo-fonctionnelle (OMF) précoce.
+
+Cette rééducation est toutefois difficile car elle nécessite une coopération entière du patient qui doit mettre en place de nouveaux schémas moteurs. C'est la répétition du geste adéquat qui permettra son automatisation.`,
+  },
+  {
+    title: 'Le médecin pneumologue – allergologue',
+    color: 'border-[#F97316] bg-[#FFF7ED]',
+    badge: 'bg-[#F97316]/10 text-[#9A3412]',
+    role: 'Spécialiste de 2e ligne — Allergies & asthme',
+    content: `Les allergies respiratoires (acariens, pollens…) entraînent une inflammation des voies aériennes, notamment au niveau nasal, qui favorisent une mauvaise respiration nasale. Le pneumologue s'aidera dans le diagnostic par des prick-tests cutanés et pourra proposer un traitement adapté (corticoïde nasal, anti-histaminiques et/ou désensibilisation).
+
+L'asthme et le TRS sont deux pathologies inflammatoires des voies respiratoires souvent associées. Le pneumologue peut réaliser un examen fonctionnel respiratoire pour guider les thérapeutiques nécessaires.`,
+  },
+  {
+    title: 'Le médecin spécialiste du sommeil',
+    color: 'border-[#0EA5E9] bg-[#F0F9FF]',
+    badge: 'bg-[#0EA5E9]/10 text-[#0369A1]',
+    role: 'Spécialiste de 2e ligne — Troubles respiratoires du sommeil',
+    content: `Le spécialiste du sommeil appréciera la qualité globale du sommeil et des rythmes. Il procèdera à un bilan complet concernant la respiration nocturne, et analysera les symptômes évocateurs d'un SAOS. S'il y a suspicion d'un trouble respiratoire du sommeil, il peut décider d'un enregistrement du sommeil permettant la pose d'un diagnostic.`,
+  },
+];
+---
+
+<SubpageLayout
+  title="Rôle de chaque professionnel"
+  description="Qui intervient dans la prise en soins d'un patient respirateur buccal ? Spécificités de chaque profession."
+  section="Parcours de soins"
+  sectionHref="/parcours-de-soins/"
+  color="blue"
+>
+  <p>
+    La prise en soins d'une respiration buccale mobilise plusieurs professionnels de santé, de la première ligne (dépistage) à la deuxième ligne (diagnostic et traitement). Voici le rôle spécifique de chacun.
+  </p>
+
+  <div class="not-prose space-y-5 my-8">
+    {pros.map((p) => (
+      <div class={`rounded-2xl border-l-4 ${p.color} p-6`}>
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+          <h3 class="font-display font-bold text-[#05212C] text-lg">{p.title}</h3>
+          <span class={`text-xs font-semibold px-3 py-1 rounded-full ${p.badge}`}>{p.role}</span>
+        </div>
+        {p.content.split('\n\n').map((para) => (
+          <p class="text-[#475569] text-sm leading-relaxed mb-2">{para}</p>
+        ))}
+        {p.tip && (
+          <div class="mt-3 bg-white/60 rounded-xl p-3 border border-[#19C585]/20">
+            <p class="text-[#0A8E6E] text-xs font-medium">💡 {p.tip}</p>
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <h2>Autres professionnels selon les besoins</h2>
+  <p>En fonction des difficultés propres au patient, on peut également collaborer avec :</p>
+  <ul>
+    <li><strong>Le psychologue :</strong> problèmes cognitifs / scolaires, comportementaux, TDAH, dépression, anxiété.</li>
+    <li><strong>Le diététicien :</strong> surpoids, insuffisance pondérale, hygiène alimentaire.</li>
+    <li><strong>Le kinésithérapeute ou l'ostéopathe :</strong> équilibre musculaire corporel, troubles posturaux, douleurs.</li>
+  </ul>
+
+  <p class="text-sm text-[#64748B] mt-4">
+    Les informations présentes sur cette page ont été largement inspirées du Guide « Tout savoir sur le SAHOS de l'enfant », créé dans le cadre du programme ISIDORT. Vous retrouverez ce document dans <a href="/outils-pratiques/ressources-a-telecharger/">Ressources à télécharger</a>.
+  </p>
+
+  <div class="mt-10 pt-8 border-t border-[#E2EEF5] flex flex-wrap gap-4">
+    <a href="/outils-pratiques/" class="btn-primary">
+      Continuer : Outils pratiques
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+    </a>
+    <a href="/parcours-de-soins/principes-de-prise-en-soins/" class="btn-secondary">← Principes de prise en soins</a>
+  </div>
+</SubpageLayout>

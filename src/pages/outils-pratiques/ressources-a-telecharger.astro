@@ -1,0 +1,413 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+
+const affiches = [
+  {
+    title: 'Affiche A3 ISIDORT',
+    file: '/files/affiches_prévention/affiche_a3_isidort.pdf',
+    desc: 'Affiche A3 de prévention des troubles orofaciaux myofonctionnels par ISIDORT',
+    size: '5.1 MB',
+    format: 'A3',
+    type: 'pdf'
+  },
+  {
+    title: 'Affiche A5 ISIDORT',
+    file: '/files/affiches_prévention/affiche_a5_isidort.pdf',
+    desc: 'Format A5 compact pour cabinets médicaux',
+    size: '784 KB',
+    format: 'A5',
+    type: 'pdf'
+  },
+  {
+    title: 'Affiche troubles orofaciaux myofonctionnels',
+    file: '/files/affiches_prévention/affiche_tom.pdf',
+    desc: 'Affiche informative sur les troubles orofaciaux myofonctionnels',
+    size: '1.5 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Dépliant Logop\'Aide et vous',
+    file: '/files/affiches_prévention/depliant_logopaidetvous.pdf',
+    desc: 'Dépliant informatif pour les patients',
+    size: '1.7 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Dépliant personnalisable',
+    file: '/files/affiches_prévention/depliant_personnalisable.pdf',
+    desc: 'Dépliant personnalisable pour votre cabinet',
+    size: '1.9 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Infographie respiration buccale',
+    file: '/files/affiches_prévention/infographie_respiration_buccale.pdf',
+    desc: 'Infographie synthétique sur la respiration buccale',
+    size: '360 KB',
+    type: 'pdf'
+  },
+  {
+    title: 'Support information syndrome d\'apnées obstructives du sommeil',
+    file: '/files/affiches_prévention/support_information_SAOS.pdf',
+    desc: 'Support d\'information sur le syndrome d\'apnées obstructives du sommeil',
+    size: '703 KB',
+    type: 'pdf'
+  },
+];
+
+const documentation = [
+  {
+    title: 'Brochure thérapie orofaciale myofonctionnelle',
+    file: '/files/documentation/brochure_omt.pdf',
+    desc: 'Brochure explicative sur la thérapie orofaciale myofonctionnelle',
+    size: '577 KB',
+    type: 'pdf'
+  },
+  {
+    title: 'Comment moucher nos enfants ?',
+    file: '/files/documentation/comment_moucher_nos_enfants.pdf',
+    desc: 'Guide pratique pour apprendre le mouchage aux enfants',
+    size: '2.6 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Contrat arrêt tétine ou pouce',
+    file: '/files/documentation/contrat_arret_tétine_ou_pouce.pdf',
+    desc: 'Contrat ludique pour l\'arrêt de la tétine ou du pouce (La Tribu Happy Kids)',
+    size: '1.1 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Étiologies des malocclusions',
+    file: '/files/documentation/dysfonction_malocculsion_nuancier.pdf',
+    desc: 'Étiologies des malocclusions et dysfonctions',
+    size: '1.8 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Dysfonction orofaciale',
+    file: '/files/documentation/dysfonction_orofaciale.pdf',
+    desc: 'Guide complet sur les dysfonctions orofaciales',
+    size: '3.4 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Guide syndrome d\'apnées-hypopnées obstructives du sommeil ISIDORT',
+    file: '/files/documentation/guide_sahos_isidort_web.pdf',
+    desc: 'Guide syndrome d\'apnées-hypopnées obstructives du sommeil ISIDORT pour professionnels',
+    size: '2.4 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Les malocclusions',
+    file: '/files/documentation/les_malocclusions.pdf',
+    desc: 'Documentation détaillée sur les malocclusions',
+    size: '5.2 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Plaquettes écarteurs labiaux',
+    file: '/files/documentation/plaquettes_écarteurs_labiaux.pdf',
+    desc: 'Plaquettes d\'information sur les écarteurs labiaux',
+    size: '2.6 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Pourquoi respirer par le nez ?',
+    file: '/files/documentation/pourquoi_respirer_par_le_nez.pdf',
+    desc: 'Brochure pédagogique sur l\'importance de la respiration nasale',
+    size: '2.4 MB',
+    type: 'pdf'
+  },
+  {
+    title: 'Pourquoi travailler le souffle ?',
+    file: '/files/documentation/pourquoi_travailler_le_souffle.pdf',
+    desc: 'Explication des exercices de souffle en rééducation',
+    size: '2.6 MB',
+    type: 'pdf'
+  },
+];
+
+const questionnaires_pro = [
+  {
+    title: 'Mode d\'emploi ISIDORT',
+    file: '/files/questionnaire_dépistage_pro/mode_emploi_isidort.pdf',
+    desc: 'Mode d\'emploi des questionnaires ISIDORT',
+    size: '749 KB',
+    type: 'pdf'
+  },
+  {
+    title: 'Orofacial examination protocol',
+    file: '/files/questionnaire_dépistage_pro/protocol_children_adolescentsEN.pdf',
+    desc: 'Protocole d\'examen orofacial pour enfants et adolescents',
+    size: '262 KB',
+    language: 'EN',
+    type: 'pdf'
+  },
+  {
+    title: 'Questionnaire dépistage ISIDORT',
+    file: '/files/questionnaire_dépistage_pro/questionnaire_depistage_isidort.pdf',
+    desc: 'Questionnaire de dépistage ISIDORT',
+    size: '110 KB',
+    type: 'pdf'
+  },
+  {
+    title: 'Questionnaire spécialiste ISIDORT',
+    file: '/files/questionnaire_dépistage_pro/questionnaire_specialiste_isidort.pdf',
+    desc: 'Questionnaire pour spécialistes ISIDORT',
+    size: '231 KB',
+    type: 'pdf'
+  },
+  {
+    title: 'Screening questionnaire',
+    file: '/files/questionnaire_dépistage_pro/questionnaires_dépistage.png',
+    desc: 'Questionnaire de dépistage visuel',
+    size: '116 KB',
+    language: 'EN',
+    type: 'image'
+  },
+  {
+    title: 'Score NOSE',
+    file: '/files/questionnaire_dépistage_pro/score_NOSE.png',
+    desc: 'Échelle NOSE pour évaluation nasale',
+    size: '77 KB',
+    type: 'image'
+  },
+];
+
+const questionnaires_parents = [
+  {
+    title: 'Questionnaire habitudes ISIDORT',
+    file: '/files/questionnaires_parentaux/questionnaire_habitudes_isidort.pdf',
+    desc: 'Questionnaire des habitudes pour les parents',
+    size: '327 KB',
+    type: 'pdf'
+  },
+];
+
+const memoire = {
+  title: 'Mémoire Respire Info 2022',
+  file: '/files/Mémoire_respireinfo_2022.pdf',
+  desc: 'Mémoire de fin d\'études à l\'origine de ce site (2022)',
+  size: '2.7 MB',
+  type: 'pdf'
+};
+
+const infographies_externes = [
+  {
+    title: 'Infographie respiration buccale tout au long de la vie',
+    url: 'https://camilleintheworldortho.podia.com/fiche-respiration-buccale-tout-au-long-de-la-vie',
+    desc: 'Fiche complète sur la respiration buccale'
+  },
+  {
+    title: 'Infographie frein de langue restrictif',
+    url: 'https://camilleintheworldortho.podia.com/infographie-frein-de-langue-restrictif',
+    desc: 'Infographie détaillée sur les freins restrictifs'
+  },
+  {
+    title: 'Infographie troubles alimentaires pédiatriques',
+    url: 'https://camilleintheworldortho.podia.com/infographie-troubles-alimentaires-pediatriques-signes-d-alerte',
+    desc: 'Signes d\'alerte des troubles alimentaires chez l\'enfant'
+  },
+  {
+    title: 'Infographie rééducation troubles de l\'odorat et du goût',
+    url: 'https://camilleintheworldortho.podia.com/infographie-reeducation-des-troubles-de-l-odorat-et-du-gout',
+    desc: 'Guide de rééducation sensorielle'
+  },
+];
+---
+
+<SubpageLayout
+  title="Ressources à télécharger"
+  description="Accès gratuit à 24 ressources professionnelles pour la prise en soins des troubles orofaciaux myofonctionnels."
+  section="Outils pratiques"
+  sectionHref="/outils-pratiques/"
+  color="green"
+>
+  <!-- Stats bar -->
+  <div class="stats-bar not-prose">
+    <div class="stat-item">
+      <svg class="w-5 h-5 text-[#16A34A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+      </svg>
+      <span>24 ressources gratuites</span>
+    </div>
+    <div class="stat-item">
+      <svg class="w-5 h-5 text-[#1EBCF7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+      </svg>
+      <span>Téléchargement direct</span>
+    </div>
+    <div class="stat-item">
+      <svg class="w-5 h-5 text-[#19C585]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 119 0v3.75M3.75 21.75h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+      </svg>
+      <span>Accès libre</span>
+    </div>
+  </div>
+
+  <!-- Affiches prévention -->
+  <h2>Affiches prévention <span class="text-[#64748B] font-normal text-base">(7 ressources)</span></h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 not-prose mb-8">
+    {affiches.map(item => (
+      <div class="resource-card">
+        <div class={`file-icon ${item.type === 'pdf' ? 'file-icon-pdf' : 'file-icon-image'}`}>
+          {item.type === 'pdf' ? (
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/>
+              <path d="M14 2v6h6M10 13h4M10 17h4M10 9h1"/>
+            </svg>
+          ) : (
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+            </svg>
+          )}
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-display font-semibold text-sm text-[#05212C] mb-1 leading-tight">{item.title}</h3>
+          <p class="text-xs text-[#64748B] mb-2 leading-relaxed">{item.desc}</p>
+          <div class="flex items-center gap-2 flex-wrap">
+            {item.format && <span class="badge badge-green">{item.format}</span>}
+            <span class="text-xs text-[#64748B]">{item.size}</span>
+          </div>
+        </div>
+        <a href={item.file} class="download-btn" download title="Télécharger">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+        </a>
+      </div>
+    ))}
+  </div>
+
+  <!-- Documentation -->
+  <h2>Documentation <span class="text-[#64748B] font-normal text-base">(10 ressources)</span></h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 not-prose mb-8">
+    {documentation.map(item => (
+      <div class="resource-card">
+        <div class="file-icon file-icon-pdf">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/>
+            <path d="M14 2v6h6M10 13h4M10 17h4M10 9h1"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-display font-semibold text-sm text-[#05212C] mb-1 leading-tight">{item.title}</h3>
+          <p class="text-xs text-[#64748B] mb-2 leading-relaxed">{item.desc}</p>
+          <div class="flex items-center gap-2">
+            <span class="badge badge-blue">PDF</span>
+            <span class="text-xs text-[#64748B]">{item.size}</span>
+          </div>
+        </div>
+        <a href={item.file} class="download-btn" download title="Télécharger">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+        </a>
+      </div>
+    ))}
+  </div>
+
+  <!-- Questionnaires dépistage pro -->
+  <h2>Questionnaires dépistage professionnels <span class="text-[#64748B] font-normal text-base">(6 ressources)</span></h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 not-prose mb-8">
+    {questionnaires_pro.map(item => (
+      <div class="resource-card">
+        <div class={`file-icon ${item.type === 'pdf' ? 'file-icon-pdf' : 'file-icon-image'}`}>
+          {item.type === 'pdf' ? (
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/>
+              <path d="M14 2v6h6M10 13h4M10 17h4M10 9h1"/>
+            </svg>
+          ) : (
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+            </svg>
+          )}
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-display font-semibold text-sm text-[#05212C] mb-1 leading-tight">{item.title}</h3>
+          <p class="text-xs text-[#64748B] mb-2 leading-relaxed">{item.desc}</p>
+          <div class="flex items-center gap-2">
+            {item.language && <span class="badge badge-orange">{item.language}</span>}
+            <span class="text-xs text-[#64748B]">{item.size}</span>
+          </div>
+        </div>
+        <a href={item.file} class="download-btn" download title="Télécharger">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+        </a>
+      </div>
+    ))}
+  </div>
+
+  <!-- Questionnaires parentaux -->
+  <h2>Questionnaires parentaux <span class="text-[#64748B] font-normal text-base">(1 ressource)</span></h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 not-prose mb-8">
+    {questionnaires_parents.map(item => (
+      <div class="resource-card">
+        <div class="file-icon file-icon-pdf">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/>
+            <path d="M14 2v6h6M10 13h4M10 17h4M10 9h1"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-display font-semibold text-sm text-[#05212C] mb-1 leading-tight">{item.title}</h3>
+          <p class="text-xs text-[#64748B] mb-2 leading-relaxed">{item.desc}</p>
+          <div class="flex items-center gap-2">
+            <span class="badge badge-purple">Parents</span>
+            <span class="text-xs text-[#64748B]">{item.size}</span>
+          </div>
+        </div>
+        <a href={item.file} class="download-btn" download title="Télécharger">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+        </a>
+      </div>
+    ))}
+  </div>
+
+  <!-- Mémoire -->
+  <h2>Mémoire de recherche</h2>
+  <div class="not-prose mb-8">
+    <div class="resource-card bg-gradient-to-br from-[#FEF3C7] to-[#FDE68A] border-[#F59E0B]">
+      <div class="file-icon" style="background: #FEF3C7; color: #92400E;">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/>
+          <path d="M14 2v6h6M10 13h4M10 17h4M10 9h1"/>
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h3 class="font-display font-semibold text-base text-[#05212C] mb-1 leading-tight">{memoire.title}</h3>
+        <p class="text-sm text-[#64748B] mb-2 leading-relaxed">{memoire.desc}</p>
+        <div class="flex items-center gap-2">
+          <span class="badge badge-gold">Recherche</span>
+          <span class="text-xs text-[#64748B]">{memoire.size}</span>
+        </div>
+      </div>
+      <a href={memoire.file} class="download-btn" download title="Télécharger">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Infographies externes -->
+  <h2>Infographies externes</h2>
+  <p>Ces ressources sont hébergées sur le site de Camille in the World Ortho :</p>
+  <ul>
+    {infographies_externes.map(item => (
+      <li>
+        <a href={item.url} target="_blank" rel="noopener">{item.title}</a> — {item.desc}
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-10 pt-8 border-t border-[#E2EEF5] flex flex-wrap gap-4">
+    <a href="/outils-pratiques/" class="btn-secondary">Retour à Outils pratiques</a>
+  </div>
+</SubpageLayout>

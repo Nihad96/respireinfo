@@ -1,0 +1,211 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+---
+
+<Layout
+    title="À propos"
+    description="Découvrez l'histoire de Respire Info, créé par Mérédith, orthophoniste, dans le cadre de son mémoire de fin d'études sur les troubles orofaciaux myofonctionnels."
+>
+    <Nav />
+
+    <!-- Header -->
+    <div class="bg-[#EFF8FF] border-b border-[#E2EEF5] pt-28 pb-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <Breadcrumb current="À propos" />
+            <h1
+                class="font-display text-3xl md:text-4xl font-bold mt-3 text-[#0A558E]"
+            >
+                À propos du projet
+            </h1>
+            <p class="mt-3 text-[#475569] text-lg max-w-2xl">
+                L'histoire derrière Respire Info et la démarche qui a conduit à
+                sa création.
+            </p>
+        </div>
+    </div>
+
+    <main class="max-w-4xl mx-auto px-6 py-16">
+        <div class="grid lg:grid-cols-3 gap-12">
+            <!-- Main content -->
+            <div class="lg:col-span-2 prose max-w-none">
+                <h2>Qui suis-je ?</h2>
+                <p>
+                    Je suis <strong>Mérédith</strong>, tout fraîchement diplômée
+                    orthophoniste ! J'ai fait mes études au Centre de Formation
+                    Universitaire en Orthophonie de Strasbourg. Je m'intéresse
+                    depuis un moment aux troubles orofaciaux myofonctionnels
+                    (TOM) et à notre rôle dans la prise en soins de ces patients
+                    en tant qu'orthophonistes.
+                </p>
+                <p>
+                    J'avais, lors de mes stages, l'impression que nous passions
+                    parfois à côté de certaines dysfonctions orofaciales — dans
+                    le cas des troubles des apprentissages notamment — et que ce
+                    serait un vrai bénéfice pour nos patients que d'y accorder
+                    plus d'attention. J'ai aussi eu le sentiment que certains
+                    orthophonistes ne se sentaient pas compétents pour de telles
+                    prises en soins, considérant ne pas avoir « les billes »
+                    pour se lancer.
+                </p>
+                <p>
+                    C'est la raison pour laquelle j'ai choisi d'approfondir ce
+                    sujet lors de mon <strong>mémoire de fin d'études</strong>.
+                </p>
+
+                <h2>Mon projet</h2>
+                <p>
+                    Via deux questionnaires en ligne, j'ai établi un état des
+                    lieux des connaissances et des pratiques concernant la prise
+                    en soins de la respiration buccale auprès des
+                    orthophonistes, dentistes et orthodontistes.
+                </p>
+                <p>
+                    En tout, <strong>1023 professionnels de santé</strong> ont participé
+                    à cette étude : 602 orthophonistes, 273 dentistes et 148 orthodontistes.
+                </p>
+                <p>
+                    Les données récoltées m'ont permis d'identifier les
+                    différentes problématiques relatives à ce type de prise en
+                    soins et d'analyser ces résultats pour répondre à mes
+                    hypothèses de départ. Cela m'a également permis
+                    d'appréhender les difficultés des professionnels de santé
+                    face aux patients souffrant de TOM, d'identifier leurs
+                    besoins, et de prendre en compte leurs suggestions vis-à-vis
+                    de mon projet : <strong
+                        >créer un support d'information destiné aux
+                        professionnels de santé intervenant dans la prise en
+                        charge des TOM</strong
+                    >.
+                </p>
+                <p>
+                    C'est ainsi que la plateforme <strong>Respire Info</strong> est
+                    née.
+                </p>
+
+                <div class="callout">
+                    <div class="callout-title">Accéder au mémoire</div>
+                    <p class="text-[#334155] text-sm mb-3">
+                        Si vous souhaitez accéder au travail préliminaire à la
+                        création du site ainsi qu'à la bibliographie, vous
+                        pouvez télécharger le mémoire complet ci-dessous.
+                    </p>
+                    <a
+                        href="/files/Mémoire_respireinfo_2022.pdf"
+                        download
+                        class="btn-primary text-sm"
+                    >
+                        <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            ><path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+                            ></path></svg
+                        >
+                        Télécharger le mémoire (PDF)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Author card -->
+                <div
+                    class="bg-[#F8FAFC] rounded-2xl border border-[#E2EEF5] p-6"
+                >
+                    <div
+                        class="w-16 h-16 rounded-full bg-gradient-to-br from-[#1EBCF7] to-[#0A558E] flex items-center justify-center text-white font-display font-bold text-2xl mb-4"
+                    >
+                        M
+                    </div>
+                    <h3 class="font-display font-bold text-[#05212C] text-lg">
+                        Mérédith
+                    </h3>
+                    <p class="text-[#64748B] text-sm">Orthophoniste diplômée</p>
+                    <p class="text-[#64748B] text-sm">
+                        Université de Strasbourg
+                    </p>
+                </div>
+
+                <!-- Stats -->
+                <div
+                    class="bg-[#EFF8FF] rounded-2xl border border-[#1EBCF7]/20 p-6 space-y-4"
+                >
+                    <h3
+                        class="font-display font-bold text-[#0A558E] text-sm uppercase tracking-wider"
+                    >
+                        L'étude en chiffres
+                    </h3>
+                    <div>
+                        <div
+                            class="font-display text-3xl font-bold text-[#1EBCF7]"
+                        >
+                            1023
+                        </div>
+                        <p class="text-[#475569] text-sm">
+                            professionnels interrogés
+                        </p>
+                    </div>
+                    <div
+                        class="grid lg:grid-cols-2 grid-cols-3 gap-3 pt-2 border-t border-[#1EBCF7]/20"
+                    >
+                        <div class="text-center">
+                            <div
+                                class="font-display font-bold text-[#0A558E] text-lg"
+                            >
+                                602
+                            </div>
+                            <p class="text-[#64748B] text-xs">orthophonistes</p>
+                        </div>
+                        <div class="text-center">
+                            <div
+                                class="font-display font-bold text-[#0A558E] text-lg"
+                            >
+                                273
+                            </div>
+                            <p class="text-[#64748B] text-xs">dentistes</p>
+                        </div>
+                        <div class="text-center">
+                            <div
+                                class="font-display font-bold text-[#0A558E] text-lg"
+                            >
+                                148
+                            </div>
+                            <p class="text-[#64748B] text-xs">orthodontistes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credits -->
+                <div class="bg-white rounded-2xl border border-[#E2EEF5] p-6">
+                    <h3
+                        class="font-display font-bold text-[#05212C] text-sm uppercase tracking-wider mb-3"
+                    >
+                        Réalisation
+                    </h3>
+                    <ul class="space-y-2 text-sm text-[#475569]">
+                        <li>Contenu : Mérédith</li>
+                        <li>
+                            Design & développement : <a
+                                href="https://nihad.fr"
+                                target="_blank"
+                                rel="noopener"
+                                class="text-[#1EBCF7] hover:underline"
+                                >Nihad Zatric</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <Footer />
+</Layout>

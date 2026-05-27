@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<Layout title="Contact" description="Contactez-moi pour toute remarque, suggestion ou interrogation concernant Respire Info.">
+  <Nav />
+
+  <div class="bg-[#F0FDF4] border-b border-[#E2EEF5] pt-28 pb-10">
+    <div class="max-w-4xl mx-auto px-6">
+      <Breadcrumb current="Contact" />
+      <h1 class="font-display text-3xl md:text-4xl font-bold mt-3 text-[#166534]">Contactez moi</h1>
+      <p class="mt-3 text-[#475569] text-lg max-w-2xl">
+        Vous avez une remarque, une suggestion, une interrogation ?<br />
+        N'hésitez pas à me laisser un message via ce formulaire de contact, je vous répondrai dans les plus brefs délais.
+      </p>
+      <p class="mt-2 text-[#64748B]">
+        Merci pour l'intérêt que vous avez accordé à mon projet !
+      </p>
+    </div>
+  </div>
+
+  <main class="max-w-2xl mx-auto px-6 py-16">
+    <form class="space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="form-group">
+          <label for="prenom" class="form-label">Prénom <span class="text-[#DC2626]">*</span></label>
+          <input
+            type="text"
+            id="prenom"
+            name="prenom"
+            class="form-input"
+            required
+            disabled
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="nom" class="form-label">Nom <span class="text-[#DC2626]">*</span></label>
+          <input
+            type="text"
+            id="nom"
+            name="nom"
+            class="form-input"
+            required
+            disabled
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">E-mail <span class="text-[#DC2626]">*</span></label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-input"
+          required
+          disabled
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="message" class="form-label">Message <span class="text-[#DC2626]">*</span></label>
+        <textarea
+          id="message"
+          name="message"
+          class="form-textarea"
+          rows="6"
+          required
+          disabled
+        ></textarea>
+      </div>
+
+      <div>
+        <button
+          type="submit"
+          class="btn-primary opacity-60 cursor-not-allowed"
+          disabled
+          title="Formulaire en cours de configuration"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+          </svg>
+          Envoyer
+        </button>
+        <p class="form-note mt-3">
+          <svg class="w-4 h-4 inline-block mr-1" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+          </svg>
+          Ce formulaire sera bientôt connecté à un service d'envoi d'e-mails.
+        </p>
+      </div>
+    </form>
+
+    <div class="mt-12 pt-8 border-t border-[#E2EEF5]">
+      <div class="bg-[#EFF6FF] border border-[#1EBCF7]/20 rounded-xl p-6">
+        <h2 class="font-display font-bold text-[#0A558E] text-lg mb-2">En attendant</h2>
+        <p class="text-[#475569] text-sm leading-relaxed">
+          Vous pouvez explorer les différentes sections du site pour en apprendre davantage sur les troubles orofaciaux myofonctionnels, le dépistage, et les parcours de soins.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <a href="/respiration/" class="text-sm font-semibold text-[#1EBCF7] hover:text-[#0A9ED6] transition-colors">
+            → Respiration
+          </a>
+          <a href="/depistage/" class="text-sm font-semibold text-[#19C585] hover:text-[#0FA36E] transition-colors">
+            → Dépistage
+          </a>
+          <a href="/parcours-de-soins/" class="text-sm font-semibold text-[#0A558E] hover:text-[#1EBCF7] transition-colors">
+            → Parcours de soins
+          </a>
+          <a href="/outils-pratiques/" class="text-sm font-semibold text-[#16A34A] hover:text-[#22C55E] transition-colors">
+            → Outils pratiques
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

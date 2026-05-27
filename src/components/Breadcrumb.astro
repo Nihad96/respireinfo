@@ -1,0 +1,21 @@
+---
+export interface Props {
+  section?: string;
+  sectionHref?: string;
+  current: string;
+}
+
+const { section, sectionHref, current } = Astro.props;
+---
+
+<nav class="flex items-center gap-2 text-sm text-[#64748B]" aria-label="Fil d'Ariane">
+  <a href="/" class="hover:text-[#1EBCF7] transition-colors">Accueil</a>
+  {section && sectionHref && (
+    <>
+      <span class="text-[#CBD5E1]">/</span>
+      <a href={sectionHref} class="hover:text-[#1EBCF7] transition-colors">{section}</a>
+    </>
+  )}
+  <span class="text-[#CBD5E1]">/</span>
+  <span class="text-[#0A558E] font-medium">{current}</span>
+</nav>

@@ -1,0 +1,237 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const sections = [
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 0-3 .75-3.75 2.25C7.5 6.75 6 7.5 4.5 7.5c-1.5 0-2.25 1.5-2.25 3s.75 3 2.25 3c.75 0 1.5.375 2.25.75M12 3c1.5 0 3 .75 3.75 2.25C16.5 6.75 18 7.5 19.5 7.5c1.5 0 2.25 1.5 2.25 3s-.75 3-2.25 3c-.75 0-1.5.375-2.25.75M12 3v18M9.75 14.25c.75.375 1.5.75 2.25.75s1.5-.375 2.25-.75" /></svg>`,
+    color: 'blue',
+    label: 'Respiration',
+    href: '/respiration/',
+    desc: 'Anatomie, physiologie et rôles du nez. Comprendre la respiration buccale et ses mécanismes.',
+    sub: ['Le système respiratoire', 'Les rôles du nez', 'La respiration buccale'],
+    subHrefs: ['/respiration/le-systeme-respiratoire/', '/respiration/les-roles-du-nez/', '/respiration/la-respiration-buccale/'],
+    bg: 'bg-[#EFF8FF]',
+    iconBg: 'bg-[#1EBCF7]/10',
+    iconColor: 'text-[#1EBCF7]',
+    border: 'border-[#1EBCF7]/20',
+    tag: 'bg-[#1EBCF7]/10 text-[#0A558E]',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>`,
+    color: 'teal',
+    label: 'Dépistage',
+    href: '/depistage/',
+    desc: 'Les clés pour identifier une respiration buccale : signes cliniques, anamnèse et examens.',
+    sub: ['Examen clinique visuel', "Questions d'anamnèse", 'Examens complémentaires'],
+    subHrefs: ['/depistage/examen-clinique-visuel/', '/depistage/questions-danamnese/', '/depistage/examens-complementaires/'],
+    bg: 'bg-[#F0FDF9]',
+    iconBg: 'bg-[#19C585]/10',
+    iconColor: 'text-[#19C585]',
+    border: 'border-[#19C585]/20',
+    tag: 'bg-[#19C585]/10 text-[#0A8E6E]',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>`,
+    color: 'navy',
+    label: 'Parcours de soins',
+    href: '/parcours-de-soins/',
+    desc: 'Prévention, intervention précoce et collaboration transdisciplinaire entre professionnels.',
+    sub: ['Principes de prise en soins', 'Rôle de chaque professionnel'],
+    subHrefs: ['/parcours-de-soins/principes-de-prise-en-soins/', '/parcours-de-soins/role-de-chaque-professionnel/'],
+    bg: 'bg-[#EFF6FF]',
+    iconBg: 'bg-[#0A558E]/10',
+    iconColor: 'text-[#0A558E]',
+    border: 'border-[#0A558E]/20',
+    tag: 'bg-[#0A558E]/10 text-[#0A558E]',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" /></svg>`,
+    color: 'green',
+    label: 'Outils pratiques',
+    href: '/outils-pratiques/',
+    desc: 'Pistes rééducatives, ressources téléchargeables, questionnaires et matériel professionnel.',
+    sub: ['Pistes rééducatives', 'Ressources à télécharger'],
+    subHrefs: ['/outils-pratiques/pistes-reeducatives/', '/outils-pratiques/ressources-a-telecharger/'],
+    bg: 'bg-[#F0FDF4]',
+    iconBg: 'bg-[#22C55E]/10',
+    iconColor: 'text-[#16A34A]',
+    border: 'border-[#22C55E]/20',
+    tag: 'bg-[#22C55E]/10 text-[#166534]',
+  },
+];
+
+const stats = [
+  { value: '1 enfant sur 2', label: 'touché par la respiration buccale', color: 'text-[#1EBCF7]' },
+  { value: '1023', label: 'professionnels de santé interrogés', color: 'text-[#19C585]' },
+  { value: '43–57%', label: 'de prévalence chez les enfants scolarisés', color: 'text-[#0A558E]' },
+];
+---
+
+<Layout
+  title="Accueil"
+  description="Plateforme d'information dédiée aux professionnels de santé sur les troubles orofaciaux myofonctionnels et la respiration buccale."
+>
+  <Nav />
+
+  <!-- Hero -->
+  <section class="relative min-h-[92vh] flex items-center overflow-hidden bg-gradient-to-br from-[#05212C] via-[#0A3550] to-[#0A558E]">
+    <!-- Decorative blobs -->
+    <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-[#1EBCF7]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#19C585]/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Text -->
+      <div>
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-[#1EBCF7] text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full mb-6 border border-white/10">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#19C585] animate-pulse"></span>
+          Plateforme professionnelle de santé
+        </div>
+        <h1 class="font-display text-5xl md:text-6xl font-bold text-white leading-tight mb-6">
+          Respire<br />
+          <span class="text-[#1EBCF7]">Info</span>
+        </h1>
+        <p class="text-[#94A3B8] text-lg leading-relaxed mb-8 max-w-lg">
+          Plateforme de prévention et d'information dédiée aux professionnels de santé intervenant dans la prise en soins des <strong class="text-white">troubles orofaciaux myofonctionnels</strong>.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/respiration/" class="btn-primary text-base">
+            Découvrir le contenu
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+          </a>
+          <a href="/a-propos/" class="btn-secondary border-white/30 text-white hover:bg-white hover:text-[#0A558E] text-base">
+            À propos du projet
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats card -->
+      <div class="hidden lg:block">
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 space-y-6">
+          <p class="text-[#94A3B8] text-sm font-medium uppercase tracking-wider">Quelques chiffres</p>
+          {stats.map((s) => (
+            <div class="flex items-start gap-4">
+              <div class={`font-display text-3xl font-bold ${s.color} leading-none`}>{s.value}</div>
+              <div class="text-[#94A3B8] text-sm leading-snug pt-1">{s.label}</div>
+            </div>
+          ))}
+          <div class="pt-4 border-t border-white/10">
+            <p class="text-[#64748B] text-xs">
+              Source : mémoire de fin d'études en orthophonie, Université de Strasbourg, 2022
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave bottom -->
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-12">
+        <path d="M0 60L1440 60L1440 20C1200 60 960 0 720 20C480 40 240 0 0 20L0 60Z" fill="white"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Intro banner -->
+  <section class="bg-white py-16">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="font-display text-2xl md:text-3xl font-bold text-[#0A558E] mb-4">
+        Respiration buccale : comment la repérer et quelles solutions proposer ?
+      </h2>
+      <p class="text-[#475569] text-lg max-w-2xl mx-auto">
+        Un outil de référence structuré autour du parcours clinique du professionnel de santé — du dépistage à la prise en soins.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4 sections -->
+  <section class="bg-[#F8FAFC] py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        {sections.map((s) => (
+          <a href={s.href} class={`section-card group ${s.bg} border ${s.border}`}>
+            <div class="flex items-start gap-5">
+              <div class={`flex-shrink-0 w-14 h-14 rounded-xl ${s.iconBg} ${s.iconColor} flex items-center justify-center`} set:html={s.icon} />
+              <div class="flex-1 min-w-0">
+                <h3 class="font-display text-xl font-bold text-[#05212C] mb-2 group-hover:text-[#0A558E] transition-colors">{s.label}</h3>
+                <p class="text-[#475569] text-sm mb-4 leading-relaxed">{s.desc}</p>
+                <div class="flex flex-wrap gap-2">
+                  {s.sub.map((sub, i) => (
+                    <span class={`text-xs font-medium px-2.5 py-1 rounded-full ${s.tag}`}>{sub}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-2 text-sm font-semibold text-[#0A558E] group-hover:gap-3 transition-all">
+              Explorer cette section
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats section -->
+  <section class="bg-white py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[#1EBCF7] text-xs font-bold uppercase tracking-widest mb-4">
+            <span class="w-8 h-0.5 bg-[#1EBCF7]"></span>
+            Données épidémiologiques
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-[#05212C] mb-6">
+            Un enfant sur deux<br />
+            <span class="text-[#1EBCF7]">respire par la bouche</span>
+          </h2>
+          <p class="text-[#475569] leading-relaxed mb-6">
+            La prévalence de la respiration buccale est estimée entre <strong>43,1 % et 56,8 %</strong> chez les enfants d'âge scolaire. Cette dysfonction ventilatoire a des répercussions multiples sur la santé : sommeil, croissance faciale, parole, posture, immunité…
+          </p>
+          <p class="text-[#475569] leading-relaxed">
+            Pourtant, elle passe souvent inaperçue. Ce site a pour vocation d'outiller les professionnels de santé pour mieux la repérer et orienter leurs patients.
+          </p>
+          <a href="/respiration/la-respiration-buccale/" class="btn-primary mt-8 inline-flex">
+            En savoir plus sur les conséquences
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-[#EFF8FF] rounded-2xl p-6 border border-[#1EBCF7]/20">
+            <div class="font-display text-4xl font-bold text-[#1EBCF7] mb-2">1/2</div>
+            <p class="text-[#475569] text-sm">enfants touchés par la respiration buccale</p>
+          </div>
+          <div class="bg-[#F0FDF9] rounded-2xl p-6 border border-[#19C585]/20">
+            <div class="font-display text-4xl font-bold text-[#19C585] mb-2">1023</div>
+            <p class="text-[#475569] text-sm">professionnels interrogés dans l'étude</p>
+          </div>
+          <div class="bg-[#EFF6FF] rounded-2xl p-6 border border-[#0A558E]/20">
+            <div class="font-display text-4xl font-bold text-[#0A558E] mb-2">10+</div>
+            <p class="text-[#475569] text-sm">conséquences documentées sur la santé</p>
+          </div>
+          <div class="bg-[#F0FDF4] rounded-2xl p-6 border border-[#22C55E]/20">
+            <div class="font-display text-4xl font-bold text-[#16A34A] mb-2">3 ans</div>
+            <p class="text-[#475569] text-sm">âge recommandé pour une première prise en soins</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-gradient-to-r from-[#0A558E] to-[#1EBCF7] py-16">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="font-display text-3xl font-bold text-white mb-4">Une question ou une suggestion ?</h2>
+      <p class="text-white/80 mb-8">
+        Ce site est un projet collaboratif. N'hésitez pas à contacter Mérédith pour toute remarque ou proposition d'ajout de ressources.
+      </p>
+      <a href="/contact/" class="inline-flex items-center gap-2 bg-white text-[#0A558E] font-bold px-8 py-3 rounded-lg hover:bg-[#F0F9FF] transition-colors">
+        Nous contacter
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

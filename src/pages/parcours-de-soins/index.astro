@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const subpages = [
+  {
+    title: 'Principes de prise en soins',
+    href: '/parcours-de-soins/principes-de-prise-en-soins/',
+    desc: 'Importance de la prévention, de l\'intervention précoce et de la transdisciplinarité.',
+  },
+  {
+    title: 'Rôle de chaque professionnel',
+    href: '/parcours-de-soins/role-de-chaque-professionnel/',
+    desc: 'ORL, dentiste, orthodontiste, orthophoniste, pneumologue, médecin du sommeil…',
+  },
+];
+---
+
+<Layout title="Parcours de soins" description="Prévention, intervention précoce et collaboration transdisciplinaire dans la prise en soins des troubles orofaciaux myofonctionnels.">
+  <Nav />
+
+  <div class="bg-[#EFF6FF] border-b border-[#E2EEF5] pt-28 pb-10">
+    <div class="max-w-4xl mx-auto px-6">
+      <Breadcrumb current="Parcours de soins" />
+      <h1 class="font-display text-3xl md:text-4xl font-bold mt-3 text-[#0A558E]">Parcours de soins</h1>
+      <p class="mt-3 text-[#475569] text-lg max-w-2xl">De la prévention au traitement : comprendre comment s'organise la prise en soins transdisciplinaire.</p>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-6">
+      {subpages.map((p, i) => (
+        <a href={p.href} class="section-card group bg-[#EFF6FF] border border-[#0A558E]/20">
+          <div class="w-10 h-10 rounded-xl bg-[#0A558E]/10 text-[#0A558E] flex items-center justify-center font-display font-bold text-lg mb-4">{i + 1}</div>
+          <h2 class="font-display font-bold text-[#05212C] text-lg mb-2 group-hover:text-[#0A558E] transition-colors">{p.title}</h2>
+          <p class="text-[#475569] text-sm leading-relaxed">{p.desc}</p>
+          <div class="mt-4 flex items-center gap-1 text-sm font-semibold text-[#0A558E] group-hover:gap-2 transition-all">
+            Lire
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
